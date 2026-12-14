@@ -86,4 +86,3 @@ The workflow source in [workflow/](workflow/) is what Claude produced for this d
 
 - The AI's answers are still readings of the document. Check the answers printed in the scorecard before acting on them.
 - Scanned-image PDFs without a text layer may fail to read.
-- Don't upload confidential RFPs to a demo setup.
