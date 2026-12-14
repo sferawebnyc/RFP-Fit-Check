@@ -14,13 +14,34 @@ RFPs arrive faster than a small team can read them. Each one takes hours to qual
 
 This demo uses Notion for the form, the database and the report. **Notion is optional:** any form and database that Zapier connects to will work, such as Airtable, Google Forms with Sheets, or your CRM. See [docs/USING_OTHER_TOOLS.md](docs/USING_OTHER_TOOLS.md).
 
+```mermaid
+flowchart TB
+  subgraph build["Build time (once)"]
+    direction LR
+    b1["Prompt + specs<br/>3 markdown files"] --> b2["Claude + Zapier MCP<br/>Writes the workflow"] --> b3["Test, then publish<br/>Free draft runs"]
+  end
+  subgraph intake["Intake: Notion or any form and database"]
+    direction LR
+    i1["Form upload<br/>RFP PDF + title"] --> i2["Database row<br/>Status: New"] --> i3["Trigger<br/>Checks every 1–3 min"]
+  end
+  subgraph zap["Zapier Next Gen Zap: about 6 tasks per RFP"]
+    direction LR
+    z1["Read submission<br/>Notion: get page"] --> z2["Set Evaluating<br/>Notion: update"] --> z3["Read PDF<br/>AI by Zapier"] --> z4["Answer questions<br/>AI: multiple choice"] --> z5["Score and decide<br/>Code, no AI"] --> z6["Write report<br/>Notion: page + fields"]
+  end
+  subgraph results["Results: back on the record"]
+    direction LR
+    r1["Report on page<br/>Scorecard, risks"] --> r2["Decision + score<br/>GO to NO-GO"] --> r3["A person decides<br/>Advisory only"]
+  end
+  b3 -. publishes .-> zap
+  i3 --> z1
+  z6 --> r1
+
+  classDef zapier fill:#FF4F00,stroke:#FF4F00,color:#ffffff
+  class z3,z4,z5 zapier
+  style zap fill:#FFF1EB,stroke:#FF4F00
 ```
-Notion form (upload PDF)
-   → Zapier: read the PDF (AI by Zapier)
-   → Zapier: answer the scoring questions against the company profile (AI by Zapier)
-   → Zapier: weighted score + decision (code, no AI)
-   → Notion: report on the page + Decision, Fit Score, Status
-```
+
+The three orange steps run inside Zapier. Two AI by Zapier steps read the PDF and answer fixed multiple-choice questions; code (no AI) turns the answers into a score and a decision, so the same RFP gets the same result every time.
 
 | Criterion | Weight | Rated by |
 |---|---|---|
