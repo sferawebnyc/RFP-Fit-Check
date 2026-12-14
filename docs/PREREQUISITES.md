@@ -68,7 +68,7 @@ Submit one sample RFP through the form, for example [`sample/Bellmere_Library_RF
 
 ## 6. Write your company profile
 
-Use the fictional profile in [COMPANY_PROFILE.md](COMPANY_PROFILE.md) for the demo, or replace it with your own. Attach it, along with [SCORING.md](SCORING.md), when you run the prompt in [PROMPT.md](../PROMPT.md).
+Use the fictional profile in [COMPANY_PROFILE.md](COMPANY_PROFILE.md) for the demo, or replace it with your own. Attach it, along with [BUILD_SPEC.md](BUILD_SPEC.md) and [SCORING.md](SCORING.md), when you run the prompt in [PROMPT.md](../PROMPT.md).
 
 ## Good to know
 

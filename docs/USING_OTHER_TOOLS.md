@@ -26,11 +26,11 @@ If your tool can't do one of these, pair it with another: for example, a form to
 | **Typeform, Jotform, Tally or similar + any database** | Trigger on the form submission; store the result in Sheets, Airtable or your CRM. Email the report to the submitter or the team. | File upload may require a paid plan. Check that the file link in the submission can be downloaded by Zapier. |
 | **Your CRM** (HubSpot, Salesforce) | Attach the RFP to a deal or record and trigger on it; write the decision to deal properties and the report to a note. | Useful if RFPs already live in your pipeline. Field names and file access vary by CRM. |
 
-## Changing the build prompt
+## Changing the build spec
 
-Use the prompt in [PROMPT.md](../PROMPT.md) and change three parts. Everything else, including the scoring, the AI rules and the testing section, stays the same.
+The prompt in [PROMPT.md](../PROMPT.md) stays the same. Change three parts of [BUILD_SPEC.md](BUILD_SPEC.md); everything else, including the scoring, the AI rules and the testing section, stays the same.
 
-**1. Replace the TRIGGER block.** Describe your form and where submissions land, with exact field names. For example, for Airtable:
+**1. Replace the Trigger section.** Describe your form and where submissions land, with exact field names. For example, for Airtable:
 
 ```text
 TRIGGER
@@ -56,6 +56,6 @@ The rest of the build rules apply to any setup: one action per step, Standard mo
 
 Whatever you choose, do the equivalent of [PREREQUISITES.md](PREREQUISITES.md):
 
-1. Create the form and the place where results go, with the field names you'll put in the prompt.
+1. Create the form and the place where results go, with the field names you'll put in BUILD_SPEC.md.
 2. Connect the apps in Zapier and confirm Zapier can see them. For example, the base, sheet or form shows up in a trigger's dropdown.
 3. Submit one sample RFP so the build has a real record to test against.

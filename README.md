@@ -18,7 +18,7 @@ This demo uses Notion for the form, the database and the report. **Notion is opt
 flowchart TB
   subgraph build["Build time (once)"]
     direction LR
-    b1["Prompt + specs<br/>3 markdown files"] --> b2["Claude + Zapier MCP<br/>Writes the workflow"] --> b3["Test, then publish<br/>Free draft runs"]
+    b1["Prompt + 3 spec files<br/>Paste one, attach three"] --> b2["Claude + Zapier MCP<br/>Writes the workflow"] --> b3["Test, then publish<br/>Free draft runs"]
   end
   subgraph intake["Intake: Notion or any form and database"]
     direction LR
@@ -59,13 +59,14 @@ The AI reads the RFP and answers multiple-choice questions about it. Code turns 
 
 | Path | What it is |
 |---|---|
-| [PROMPT.md](PROMPT.md) | The build prompt and why each build rule is there |
+| [PROMPT.md](PROMPT.md) | The short build prompt to paste, and which files to attach |
 | [workflow/workflow.ts](workflow/workflow.ts) | The Next Gen Zap source Claude produced (reference) |
 | [workflow/lib/profile.ts](workflow/lib/profile.ts) | The scoring spec and profile as code (reference) |
 | [sample/](sample/) | Two fictional RFPs: one strong fit, one that should be a NO-GO |
 | [docs/PREREQUISITES.md](docs/PREREQUISITES.md) | Accounts, Notion database and form, Zapier access. **Do this first.** |
+| [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md) | What to build and how: trigger, steps, build rules, testing, and why each rule is there. Attach it to the prompt. |
 | [docs/SCORING.md](docs/SCORING.md) | The scoring spec: questions, answer options, rating tables, budget and decision bands. Attach it to the prompt. |
-| [docs/USING_OTHER_TOOLS.md](docs/USING_OTHER_TOOLS.md) | How to swap Notion for your own form and database, and how to change the prompt |
+| [docs/USING_OTHER_TOOLS.md](docs/USING_OTHER_TOOLS.md) | How to swap Notion for your own form and database, and what to change in the build spec |
 | [docs/COMPANY_PROFILE.md](docs/COMPANY_PROFILE.md) | The company the RFP is compared against. Attach it to the prompt. |
 | [docs/example-report.md](docs/example-report.md) | A real report from the sample RFP |
 
@@ -73,7 +74,7 @@ The AI reads the RFP and answers multiple-choice questions about it. Code turns 
 
 1. Complete [docs/PREREQUISITES.md](docs/PREREQUISITES.md): Zapier, an AI assistant with the Zapier MCP connector, and a form and database. The guide uses Notion; to use something else, follow [docs/USING_OTHER_TOOLS.md](docs/USING_OTHER_TOOLS.md).
 2. Rewrite [docs/COMPANY_PROFILE.md](docs/COMPANY_PROFILE.md) for your company, and adjust [docs/SCORING.md](docs/SCORING.md) if you qualify work differently.
-3. In Claude (or another MCP-capable assistant), attach [docs/SCORING.md](docs/SCORING.md) and [docs/COMPANY_PROFILE.md](docs/COMPANY_PROFILE.md), then paste the prompt from [PROMPT.md](PROMPT.md).
+3. In Claude (or another MCP-capable assistant), attach [docs/BUILD_SPEC.md](docs/BUILD_SPEC.md), [docs/SCORING.md](docs/SCORING.md) and [docs/COMPANY_PROFILE.md](docs/COMPANY_PROFILE.md), then paste the short prompt from [PROMPT.md](PROMPT.md).
 4. Let it test the draft on a sample RFP, check the score is stable, then publish.
 5. Submit an RFP through the form and wait for the report.
 
